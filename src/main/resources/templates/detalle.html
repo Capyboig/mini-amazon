@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Producto</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background-color: #f4f4f4; }
+    .detail-container {
+      background: white;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 300px;
+      background-color: #ddd;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .price { color: #B12704; font-size: 2em; margin: 10px 0; }
+    .back-btn { display: inline-block; margin-top: 20px; text-decoration: none; color: #007185; }
+
+    /* Estilo para el botón de añadir */
+    .btn-add {
+      background: #FF9900;
+      border: none;
+      padding: 15px;
+      width: 100%;
+      font-size: 1.2em;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: black;
+      border-radius: 5px;
+      box-sizing: border-box; /* Importante para que no se salga */
+    }
+  </style>
+</head>
+<body>
+
+<div class="detail-container" th:if="${producto != null}">
+
+  <img th:src="${producto.imagenUrl}" alt="Imagen del producto" class="img-placeholder">
+
+  <h1 th:text="${producto.nombre}">Nombre Producto</h1>
+
+  <p th:text="${producto.descripcion}">Descripción larga...</p>
+
+  <div class="price" th:text="${producto.precio} + ' €'">0.00 €</div>
+
+  <p>Stock disponible: <span th:text="${producto.stock}">0</span></p>
+
+  <a th:href="@{/carrito/agregar/{id}(id=${producto.id})}" class="btn-add">
+    Añadir a la Cesta
+  </a>
+
+  <br>
+  <a href="/" class="back-btn">← Volver al listado</a>
+</div>
+
+<div th:if="${producto == null}" style="text-align: center;">
+  <h1>¡Ups! Producto no encontrado</h1>
+  <a href="/" class="back-btn">Volver al inicio</a>
+</div>
+
+</body>
+</html>

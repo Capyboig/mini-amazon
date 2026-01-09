@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Tu Carrito</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .total { font-size: 1.5em; font-weight: bold; text-align: right; margin-top: 20px; }
+    .btn-pay { background: #FF9900; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    .btn-empty { background: #d9534f; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px;}
+  </style>
+</head>
+<body>
+
+<h1>Tu Cesta de la Compra</h1>
+
+<a href="/" style="color: #007185;">← Seguir comprando</a>
+
+<table>
+  <thead>
+  <tr>
+    <th>Producto</th>
+    <th>Precio</th>
+    <th>Acción</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="item : ${items}">
+    <td th:text="${item.nombre}">Laptop</td>
+    <td th:text="${item.precio} + ' €'">100 €</td>
+    <td><a href="#" style="color: red;">Eliminar</a></td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:if="${items.isEmpty()}" style="margin-top: 20px; color: gray;">
+  Tu carrito está vacío :(
+</div>
+
+<div th:unless="${items.isEmpty()}">
+  <div class="total">
+    Total a pagar: <span th:text="${total} + ' €'">0.00 €</span>
+  </div>
+  <div style="text-align: right; margin-top: 20px;">
+    <a href="/carrito/vaciar" class="btn-empty">Vaciar Cesta</a>
+    <a href="#" class="btn-pay">Tramitar Pedido</a>
+  </div>
+</div>
+
+</body>
+</html>
